@@ -135,10 +135,14 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "src" / "static"]
-STATIC_ROOT = f"/var/www/html/{BASE_DIR.name}/staticfiles"
-
 MEDIA_URL = "media/"
-MEDIA_ROOT = f"/var/www/html/{BASE_DIR.name}/media"
+
+if DEBUG:
+    STATIC_ROOT = BASE_DIR / "src/staticfiles"
+    MEDIA_ROOT = BASE_DIR / "src/media"
+else:
+    STATIC_ROOT = f"/var/www/html/{BASE_DIR.name}/staticfiles"
+    MEDIA_ROOT = f"/var/www/html/{BASE_DIR.name}/media"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
