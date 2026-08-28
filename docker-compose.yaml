@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: <project_name>-app
+    entrypoint: ["sh", "/app/entrypoint.sh"]
+    env_file:
+      - .env
+    ports:
+      - "3333:3333"
+    volumes:
+      - /var/www/html/<project_name>/staticfiles:/var/www/html/<project_name>/staticfiles # 将nginx网站目录与容器中的staticfiles目录挂载起来
+      - /var/www/html/<project_name>/media:/var/www/html/<project_name>/media # 将用户上传目录挂载起来
+      - .:/app
+
+    restart: always
+    networks:
+      - <project_name>-network
+
+
+# 定义网络（让服务之间可以互相访问）
+networks:
+  <project_name>-network:
+    driver: bridge
